@@ -42,6 +42,7 @@ mise check      # lint:ci・format:ci・typecheck をまとめて実行
 | [typescript.md](.claude/rules/typescript.md)                   | TypeScript コーディング |
 | [jsx.md](.claude/rules/jsx.md)                                 | JSX コーディング        |
 | [naming.md](.claude/rules/naming.md)                           | 命名                    |
+| [api-naming.md](.claude/rules/api-naming.md)                   | API の命名              |
 | [comment.md](.claude/rules/comment.md)                         | コメント                |
 | [testing.md](.claude/rules/testing.md)                         | テスト                  |
 | [documents.md](.claude/rules/documents.md)                     | ドキュメント作成        |
