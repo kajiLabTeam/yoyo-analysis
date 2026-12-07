@@ -66,9 +66,14 @@ description = "web の整形を検査"
 dir = "web"
 run = "pnpm run format:ci"
 
+[tasks.test]
+description = "web のテストを実行"
+dir = "web"
+run = "pnpm run test"
+
 [tasks.check]
-description = "lint:ci・format:ci・typecheck をまとめて実行"
-depends = ["lint:ci", "format:ci", "typecheck"]
+description = "lint:ci・format:ci・typecheck・test をまとめて実行"
+depends = ["lint:ci", "format:ci", "typecheck", "test"]
 
 [tasks."env:set"]
 description = "環境変数を dotenvx で設定"

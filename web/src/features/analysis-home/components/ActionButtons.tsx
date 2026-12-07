@@ -1,13 +1,37 @@
 import { Button } from '#/components/ui/Button';
-import { ButtonLink } from '#/components/ui/ButtonLink';
 
-export function ActionButtons() {
-  return (
-    <div>
-      <Button variant='primary'>接続 & センシング開始</Button>
-      <Button>CSVから解析</Button>
-      <Button disabled>センシング終了</Button>
-      <ButtonLink to='/history'>履歴を見る</ButtonLink>
-    </div>
-  );
+import type { SensorStatus } from '../types';
+import { IdleActions } from './IdleActions';
+import { SensingActions } from './SensingActions';
+
+interface ActionButtonsProps {
+  status: SensorStatus;
+  onSensingStarted: () => void;
+  onSensingStopped: () => void;
+  onSensingCancelled: () => void;
+  onSensingRestarted: () => void;
+}
+
+export function ActionButtons({
+  status,
+  onSensingStarted,
+  onSensingStopped,
+  onSensingCancelled,
+  onSensingRestarted,
+}: ActionButtonsProps) {
+  switch (status) {
+    case 'connecting':
+      return <Button disabled>接続中…</Button>;
+    case 'sensing':
+      return (
+        <SensingActions
+          onSensingStopped={onSensingStopped}
+          onSensingCancelled={onSensingCancelled}
+          onSensingRestarted={onSensingRestarted}
+        />
+      );
+    case 'idle':
+    case 'stopped':
+      return <IdleActions hasSensed={status === 'stopped'} onSensingStarted={onSensingStarted} />;
+  }
 }
