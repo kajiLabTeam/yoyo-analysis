@@ -36,7 +36,7 @@ export async function requestHistorySave(params: CreateHistoryRequestBodyParams)
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(createHistoryRequestBody(params)),
   }).catch(() => {
-    // Access のログイン画面への転送などで fetch 自体が失敗する場合がある
+    // ネットワークの切断などで fetch 自体が失敗する場合がある
     throw new Error('保存に失敗しました．管理者としてログインしているか確認してください．');
   });
   if (!response.ok) throw new Error(await readErrorMessage(response));

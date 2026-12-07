@@ -2,7 +2,6 @@ from fastapi import APIRouter, Depends, Header, Query, Request, Response
 from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
-from features.histories.domain.access import require_admin
 from features.histories.domain.dependencies import get_session, get_storage
 from features.histories.usecases.create_history import CreateHistoryRequest, create_history
 from features.histories.usecases.create_video import create_video
@@ -14,7 +13,7 @@ from features.histories.usecases.list_histories import list_histories
 from features.histories.usecases.list_user_names import list_user_names
 from lib.s3 import S3Client
 
-router = APIRouter(prefix="/histories", dependencies=[Depends(require_admin)])
+router = APIRouter(prefix="/histories")
 
 # 動画をそのまま中継するため，S3 互換ストレージの応答のうち，再生に使うヘッダーだけを返す
 VIDEO_RESPONSE_HEADERS = ("content-type", "content-length", "content-range", "accept-ranges", "etag")

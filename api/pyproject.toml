@@ -7,7 +7,6 @@ dependencies = [
     "httpx",
     "httpx-auth",
     "numpy",
-    "rsa",
     "sqlalchemy",
     "sqlalchemy-cloudflare-d1",
 ]

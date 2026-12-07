@@ -74,4 +74,4 @@ def make_client(storage: FakeStorage):
 
 @pytest.fixture
 def client(make_client) -> TestClient:
-    return make_client(SimpleNamespace(ACCESS_BYPASS="true"))
+    return make_client(SimpleNamespace())

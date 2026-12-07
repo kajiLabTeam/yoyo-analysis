@@ -39,7 +39,7 @@ async function requestApi({
   action: string;
 }) {
   const response = await fetch(input, init).catch(() => {
-    // Access のログイン画面への転送などで fetch 自体が失敗する場合がある
+    // ネットワークの切断などで fetch 自体が失敗する場合がある
     throw new Error(`${action}に失敗しました．管理者としてログインしているか確認してください．`);
   });
   if (!response.ok) throw new Error(await readErrorMessage({ response, action }));
