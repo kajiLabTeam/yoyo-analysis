@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { parseRecording } from './recording';
+import { parseRecording, pickRecordingFiles, readRecordingFiles } from './recording';
 
 describe('parseRecording', () => {
   it('加速度と角速度を同じ行どうしで 1 つのサンプルにする', () => {
@@ -37,5 +37,52 @@ describe('parseRecording', () => {
     });
 
     expect(samples).toHaveLength(1);
+  });
+});
+
+describe('parseRecording の時刻の単位', () => {
+  it('時刻の間隔が 1 以上なら，ミリ秒としてそのまま使う', () => {
+    const samples = parseRecording({
+      accelerationCsv: 'time,x,y,z\n17,1,2,3\n27,4,5,6\n',
+      gyroscopeCsv: 'time,x,y,z\n17,7,8,9\n27,10,11,12\n',
+    });
+
+    expect(samples.map((sample) => sample.t)).toEqual([17, 27]);
+  });
+});
+
+describe('pickRecordingFiles', () => {
+  it('ファイル名から加速度と角速度を選ぶ', () => {
+    const gyroscopeFile = new File([''], '02_gyroscope.csv');
+    const accelerationFile = new File([''], '01_acceleration.csv');
+
+    expect(pickRecordingFiles([gyroscopeFile, accelerationFile])).toEqual({
+      accelerationFile,
+      gyroscopeFile,
+    });
+  });
+
+  it('どちらかが見つからないときは例外を投げる', () => {
+    expect(() => pickRecordingFiles([new File([''], 'data.csv')])).toThrow();
+  });
+});
+
+describe('readRecordingFiles', () => {
+  it('2 つのファイルからサンプルを作る', async () => {
+    const samples = await readRecordingFiles([
+      new File(['time,x,y,z\n0,1,2,3\n0.01,4,5,6\n'], 'acc.csv'),
+      new File(['time,x,y,z\n0,7,8,9\n0.01,10,11,12\n'], 'gyro.csv'),
+    ]);
+
+    expect(samples[1]).toEqual({ t: 10, ax: 4, ay: 5, az: 6, gx: 10, gy: 11, gz: 12 });
+  });
+
+  it('使えるサンプルがないときは例外を投げる', async () => {
+    await expect(
+      readRecordingFiles([
+        new File(['time,x,y,z\n'], 'acc.csv'),
+        new File(['time,x,y,z\n'], 'gyro.csv'),
+      ]),
+    ).rejects.toThrow();
   });
 });

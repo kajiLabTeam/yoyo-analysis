@@ -8,6 +8,7 @@ interface ActionButtonsProps {
   status: SensorStatus;
   onSensingStarted: () => void;
   onSensingReset: () => void;
+  onCsvSelected: (files: readonly File[]) => void;
   onSensingStopped: () => void;
   onSensingCancelled: () => void;
   onSensingRestarted: () => void;
@@ -17,6 +18,7 @@ export function ActionButtons({
   status,
   onSensingStarted,
   onSensingReset,
+  onCsvSelected,
   onSensingStopped,
   onSensingCancelled,
   onSensingRestarted,
@@ -39,6 +41,7 @@ export function ActionButtons({
           hasSensed={status === 'stopped'}
           onSensingStarted={onSensingStarted}
           onSensingReset={onSensingReset}
+          onCsvSelected={onCsvSelected}
         />
       );
   }

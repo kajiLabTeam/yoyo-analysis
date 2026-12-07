@@ -35,6 +35,7 @@ export interface UseSensorResult {
   cancel: () => Promise<void>;
   reset: () => void;
   restart: () => Promise<void>;
+  loadSamples: (samples: readonly SensorSample[]) => void;
   changeDebugMotion: (motion: DebugMotion) => void;
   triggerDebugImpact: () => void;
 }
@@ -168,6 +169,16 @@ export function useSensor({
     await start();
   }, [halt, start]);
 
+  // CSV などセンサー以外から得たサンプルを，センシング終了後と同じ状態にして解析へ渡す
+  const loadSamples = useCallback((samples: readonly SensorSample[]) => {
+    samplesRef.current = [...samples];
+    setErrorMessage(null);
+    setSampleCount(samples.length);
+    setRecentSamples([]);
+    setStatus('stopped');
+    optionsRef.current.onSensingFinished([...samples]);
+  }, []);
+
   const changeDebugMotion = useCallback((motion: DebugMotion) => {
     debugMotionRef.current = motion;
     setDebugMotion(motion);
@@ -206,6 +217,7 @@ export function useSensor({
     cancel,
     reset,
     restart,
+    loadSamples,
     changeDebugMotion,
     triggerDebugImpact,
   };

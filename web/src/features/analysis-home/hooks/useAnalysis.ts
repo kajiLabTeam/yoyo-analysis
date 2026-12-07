@@ -18,6 +18,7 @@ interface AnalyzeParams {
 export interface UseAnalysisResult {
   state: AnalysisState;
   analyze: (params: AnalyzeParams) => Promise<void>;
+  fail: (message: string) => void;
   reset: () => void;
 }
 
@@ -41,10 +42,15 @@ export function useAnalysis(): UseAnalysisResult {
     }
   }, []);
 
+  const fail = useCallback((message: string) => {
+    generationRef.current += 1;
+    setState({ status: 'failed', message });
+  }, []);
+
   const reset = useCallback(() => {
     generationRef.current += 1;
     setState({ status: 'idle' });
   }, []);
 
-  return { state, analyze, reset };
+  return { state, analyze, fail, reset };
 }

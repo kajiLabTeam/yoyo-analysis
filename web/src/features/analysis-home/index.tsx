@@ -14,6 +14,7 @@ import { SensingStatus } from './components/SensingStatus';
 import { SettingsForm } from './components/SettingsForm';
 import { useAnalysis } from './hooks/useAnalysis';
 import { useSensor } from './hooks/useSensor';
+import { readRecordingFiles } from './recording';
 import type { AnalysisSettings, SensorSample } from './types';
 
 const INITIAL_SETTINGS: AnalysisSettings = {
@@ -38,6 +39,15 @@ export function AnalysisHome() {
     return start();
   }
 
+  async function handleCsvSelected(files: readonly File[]) {
+    try {
+      const samples = await readRecordingFiles(files);
+      loadSamples(samples);
+    } catch (error) {
+      analysis.fail(error instanceof Error ? error.message : String(error));
+    }
+  }
+
   function handleSensingReset() {
     analysis.reset();
     resetSensor();
@@ -55,6 +65,7 @@ export function AnalysisHome() {
     cancel,
     reset: resetSensor,
     restart,
+    loadSamples,
     changeDebugMotion,
     triggerDebugImpact,
   } = useSensor({
@@ -97,6 +108,7 @@ export function AnalysisHome() {
         status={status}
         onSensingStarted={handleSensingStart}
         onSensingReset={handleSensingReset}
+        onCsvSelected={handleCsvSelected}
         onSensingStopped={stop}
         onSensingCancelled={cancel}
         onSensingRestarted={restart}
