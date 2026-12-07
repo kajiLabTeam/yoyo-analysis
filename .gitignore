@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.DS_Store
+.env
+*.log
+.venv/
+.venv-workers/
+python_modules/
+__pycache__/
+.wrangler/
+.env.production
+.dev.vars

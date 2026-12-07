@@ -1,0 +1,79 @@
+[tools]
+node = "26"
+pnpm = "11"
+dotenvx = "2"
+uv = "0.13"
+"npm:wrangler" = "4"
+
+[tasks.setup]
+description = "web・api の依存を導入"
+depends = ["setup:*"]
+
+[tasks."setup:web"]
+description = "web の依存を導入"
+dir = "web"
+run = "pnpm i"
+
+[tasks."setup:api"]
+description = "api の依存を導入"
+run = "uv sync"
+
+[tasks.dev]
+description = "web・api を並列に起動"
+depends = ["dev:*"]
+
+[tasks."dev:web"]
+description = "web のみ起動"
+dir = "web"
+run = "pnpm run dev"
+
+[tasks."dev:api"]
+description = "api のみ起動"
+run = "uv run pywrangler dev"
+
+[tasks.build]
+description = "web をビルド"
+dir = "web"
+run = "pnpm run build"
+
+[tasks.deploy]
+description = "web をビルドし，web・api を 1 つの Worker として Cloudflare にデプロイ"
+depends = ["build"]
+run = "uv run pywrangler deploy"
+
+[tasks.typecheck]
+description = "web の型検査"
+dir = "web"
+run = "pnpm run typecheck"
+
+[tasks.lint]
+description = "web を oxlint で検査"
+dir = "web"
+run = "pnpm run lint"
+
+[tasks."lint:ci"]
+description = "web を oxlint で検査（警告もエラー）"
+dir = "web"
+run = "pnpm run lint:ci"
+
+[tasks.format]
+description = "web を oxfmt で整形"
+dir = "web"
+run = "pnpm run format"
+
+[tasks."format:ci"]
+description = "web の整形を検査"
+dir = "web"
+run = "pnpm run format:ci"
+
+[tasks.check]
+description = "lint:ci・format:ci・typecheck をまとめて実行"
+depends = ["lint:ci", "format:ci", "typecheck"]
+
+[tasks."env:set"]
+description = "環境変数を dotenvx で設定"
+run = "sh scripts/env.sh set"
+
+[tasks."env:read"]
+description = "環境変数を dotenvx で復号して表示"
+run = "sh scripts/env.sh read"

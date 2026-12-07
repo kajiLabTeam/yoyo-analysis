@@ -1,0 +1,41 @@
+{
+  "name": "web",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "scripts": {
+    "prepare": "panda codegen",
+    "dev": "vite dev --port 3000",
+    "generate-routes": "tsr generate",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "lint": "oxlint .",
+    "lint:ci": "oxlint . --deny-warnings",
+    "format": "oxfmt .",
+    "format:ci": "oxfmt --check ."
+  },
+  "dependencies": {
+    "@tanstack/react-devtools": "0.10.15",
+    "@tanstack/react-router": "1.171.0",
+    "@tanstack/react-router-devtools": "1.167.5",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@pandacss/dev": "^2.6.0",
+    "@tanstack/devtools-vite": "0.8.7",
+    "@tanstack/router-cli": "^1.132.0",
+    "@tanstack/router-plugin": "1.170.1",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.1",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "typescript": "^6.0.2",
+    "vite": "^8.0.0"
+  }
+}
