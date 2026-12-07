@@ -23,6 +23,19 @@ version = "0.165.2"
 wheels = [{ url = "https://files.pythonhosted.org/packages/47/8b/384714796410f3b953ecd5487ba70d0df8ee5dd9021dd9165e598f962e16/fastapi-0.165.2-py3-none-any.whl", upload-time = 2026-12-05T12:53:14Z, size = 160295, hashes = { sha256 = "152bb705f68001b485d84082cd542b33629515ec6c17038e4bc868581de8a8c1" } }]
 
 [[packages]]
+name = "httpx"
+version = "0.28.1"
+wheels = [
+    { url = "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/httpx-0.28.1-py3-none-any.whl", hashes = { sha256 = "830cb1ec73bb4c46f2e38ebeb3dd50ffb45f62b804dd040519d34fe36f8fdfc7" } },
+    { url = "https://files.pythonhosted.org/packages/2a/39/e50c7c3a983047577ee07d2a9e53faf5a69493943ec3f6a384bdc792deb2/httpx-0.28.1-py3-none-any.whl", hashes = { sha256 = "d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad" } },
+]
+
+[[packages]]
+name = "httpx-auth"
+version = "0.23.1"
+wheels = [{ url = "https://files.pythonhosted.org/packages/2f/23/a72f91bea596b522ac297b948ffee6decdedb535c034fca8062bd72981ce/httpx_auth-0.23.1-py3-none-any.whl", upload-time = 2025-01-07T18:47:18Z, size = 45328, hashes = { sha256 = "04f8bd0824efe3d9fb79690cc670b0da98ea809babb7aea04a72f334d4fd5ec5" } }]
+
+[[packages]]
 name = "idna"
 version = "3.21"
 wheels = [{ url = "https://files.pythonhosted.org/packages/1a/b2/3b613e8a32f9de30d202ae40031f4946248eb716797a3ecb4fc9d9610ef5/idna-3.21-py3-none-any.whl", upload-time = 2026-12-04T01:41:55Z, size = 69750, hashes = { sha256 = "387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7" } }]
@@ -38,6 +51,11 @@ version = "1.46.1"
 wheels = [{ url = "https://files.pythonhosted.org/packages/f1/f0/20152aa78eaed1f3546b5ab5694084370244c562f930f74c4ad8a31170dd/opentelemetry_api-1.46.1-py3-none-any.whl", upload-time = 2026-12-04T21:25:41Z, size = 65371, hashes = { sha256 = "d1250d198381c8e55dc42239e073a9c413cd4149281419971ab766f9e8e2e4b5" } }]
 
 [[packages]]
+name = "pyasn1"
+version = "0.6.5"
+wheels = [{ url = "https://files.pythonhosted.org/packages/19/1f/3eefd5c84c35cae44549ce1c7f7e58f7945b34f5a6bce07a135438522073/pyasn1-0.6.5-py3-none-any.whl", upload-time = 2026-10-27T06:32:48Z, size = 84807, hashes = { sha256 = "4017b0fce125096b8573b39c989fdb1a4b19cf761e683398184550fea0e66587" } }]
+
+[[packages]]
 name = "pydantic"
 version = "2.14.4"
 wheels = [{ url = "https://files.pythonhosted.org/packages/8a/8c/824a686c4ba815ddb0722f9e66272088bccd4e1ae1d2f7015375e4a4fc7f/pydantic-2.14.4-py3-none-any.whl", upload-time = 2026-11-19T12:57:37Z, size = 494865, hashes = { sha256 = "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc" } }]
@@ -46,6 +64,21 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/8a/8c/824a686c4ba815d
 name = "pydantic-core"
 version = "2.50.5"
 wheels = [{ url = "https://files.pythonhosted.org/packages/83/47/375ab34f3907a0f40cebe2c3cea3e2c25dcf58e0f591991b85604b7258fc/pydantic_core-2.50.5-cp314-cp314-pyemscripten_2026_0_wasm32.whl", upload-time = 2026-11-19T12:55:05Z, size = 1496394, hashes = { sha256 = "b2910ec0fa5aeb9bef70156f2b79f4783978fdcfaa7b2f1b5d1814458d2e79a1" } }]
+
+[[packages]]
+name = "rsa"
+version = "4.9.1"
+wheels = [{ url = "https://files.pythonhosted.org/packages/64/8d/0133e4eb4beed9e425d9a98ed6e081a55d195481b7632472be1af08d2f6b/rsa-4.9.1-py3-none-any.whl", upload-time = 2025-04-16T09:51:17Z, size = 34696, hashes = { sha256 = "68635866661c6836b8d39430f97a996acbd61bfa49406748ea243539fe239762" } }]
+
+[[packages]]
+name = "sqlalchemy"
+version = "2.1.10"
+wheels = [{ url = "https://files.pythonhosted.org/packages/1d/b2/f7d6a749946b0e032f322f2fa8088084717b5a1aa75432bd9496f2f58518/sqlalchemy-2.1.10-py3-none-any.whl", upload-time = 2026-12-04T22:30:00Z, size = 2077325, hashes = { sha256 = "36e0fa81c6913ea27d3d7785a9ee93e3d136563cb70b24b87286de3cd37cf12c" } }]
+
+[[packages]]
+name = "sqlalchemy-cloudflare-d1"
+version = "0.4.1"
+wheels = [{ url = "https://files.pythonhosted.org/packages/55/cc/d89dd775d8b8ca359c730f24278282af7a89a6289e1b890c7d91b6b36d4b/sqlalchemy_cloudflare_d1-0.4.1-py3-none-any.whl", upload-time = 2026-10-02T03:03:23Z, size = 34116, hashes = { sha256 = "a7c3fb0414e41136459c3e18a9a2565a8003c9a9726875128f7756b012b0594f" } }]
 
 [[packages]]
 name = "starlette"

@@ -12,6 +12,15 @@
       "custom_domain": true
     }
   ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "yoyo-analysis",
+      // ローカルでは使われない．デプロイ前に wrangler d1 create で作った ID に置き換えること
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "api/migrations"
+    }
+  ],
   "assets": {
     "directory": "web/dist",
     "binding": "ASSETS",

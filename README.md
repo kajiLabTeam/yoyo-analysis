@@ -45,6 +45,7 @@ mise run setup
 | `mise lint`       | web を oxlint で検査                                          |
 | `mise format`     | web を oxfmt で整形                                           |
 | `mise check`      | `lint:ci`・`format:ci`・`typecheck` をまとめて実行            |
+| `mise secrets:push` | `.env.prod` を復号して Worker のシークレットとして登録（[scripts/with-env.sh](scripts/with-env.sh)） |
 | `mise env:set`    | 環境変数を dotenvx で設定（[scripts/env.sh](scripts/env.sh)） |
 | `mise env:read`   | 環境変数を dotenvx で復号して表示（同上）                     |
 

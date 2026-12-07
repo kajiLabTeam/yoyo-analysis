@@ -8,6 +8,5 @@ dist/
 python_modules/
 __pycache__/
 .wrangler/
-.env.production
-.dev.vars
+.env.keys
 .s3rver-data/

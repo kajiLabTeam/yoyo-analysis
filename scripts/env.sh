@@ -1,13 +1,12 @@
 #!/bin/sh
-# WRANGLER_ENV に対応する .env.<環境> の値を，dotenvx で設定・取得する．
-# 環境は mise のタスクで切り替える（例：mise stg run env:set api WORKOS_API_KEY）．
-# 復号鍵はリポジトリのルートの .env.keys を使う．
+# .env.<local|prod> の値を，dotenvx で設定・取得する．
+# ファイルと復号鍵（.env.keys）は，リポジトリのルートに置く．
 #
 # 使い方（リポジトリのルートで実行する）：
-# - mise run env:set <api|web> <KEY> [--plain]：値を暗号化して設定する
+# - mise run env:set <local|prod> <KEY> [--plain]：値を暗号化して設定する
 #   - シェルの履歴に値を残さないよう，VALUE は引数ではなく実行後に標準入力から受け取る
 #   - --plain を付けると暗号化せずに設定する
-# - mise run env:read <api|web> <KEY>：値を復号して表示する
+# - mise run env:read <local|prod> <KEY>：値を復号して表示する
 
 set -eu
 # KEY の検証で [A-Za-z] がロケールによって他の文字にも一致しないよう，C ロケールで判定する
@@ -15,8 +14,8 @@ export LC_ALL=C
 
 usage() {
   echo "使い方：" >&2
-  echo "  mise <dev|stg|prod> run env:set <api|web> <KEY> [--plain]" >&2
-  echo "  mise <dev|stg|prod> run env:read <api|web> <KEY>" >&2
+  echo "  mise run env:set <local|prod> <KEY> [--plain]" >&2
+  echo "  mise run env:read <local|prod> <KEY>" >&2
   exit 1
 }
 
@@ -30,9 +29,9 @@ key="$3"
 shift 3
 
 case "$target" in
-  api | web) ;;
+  local | prod) ;;
   *)
-    echo "対象には api，web のいずれかを指定してください．" >&2
+    echo "環境には local，prod のいずれかを指定してください．" >&2
     usage
     ;;
 esac
@@ -51,22 +50,12 @@ case "$key" in
     ;;
 esac
 
-wrangler_env="${WRANGLER_ENV:-dev}"
-
-case "$wrangler_env" in
-  dev | stg | prod) ;;
-  *)
-    echo "WRANGLER_ENV には dev，stg，prod のいずれかを指定してください．" >&2
-    exit 1
-    ;;
-esac
-
 repo_root="$(git rev-parse --show-toplevel)"
-env_file="$repo_root/$target/.env.$wrangler_env"
+env_file="$repo_root/.env.$target"
 env_keys_file="$repo_root/.env.keys"
 
 # 環境の指定を間違えていないか確かめられるよう，対象のファイルを表示する
-echo "対象：$target/.env.$wrangler_env" >&2
+echo "対象：.env.$target" >&2
 
 set_value() {
   # dotenvx set の -f は複数のファイルを受け取るため，保存先が増えないよう追加の引数は --plain だけに限る
@@ -111,7 +100,7 @@ set_value() {
     exit 1
   fi
   if [ "$created" = true ]; then
-    echo "$target/.env.$wrangler_env を作成しました．" >&2
+    echo ".env.$target を作成しました．" >&2
   fi
 }
 
@@ -121,7 +110,7 @@ read_value() {
   fi
 
   if [ ! -f "$env_file" ]; then
-    echo "$target/.env.$wrangler_env が見つかりません．" >&2
+    echo ".env.$target が見つかりません．" >&2
     exit 1
   fi
 

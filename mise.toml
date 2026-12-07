@@ -29,12 +29,16 @@ dir = "web"
 run = "pnpm run dev"
 
 [tasks."dev:api"]
-description = "api のみ起動"
-run = "uv run pywrangler dev"
+description = "api のみ起動（.env.local を復号して読み込む）"
+run = "sh scripts/with-env.sh local uv run pywrangler dev --env-file __ENV_FILE__"
 
 [tasks."dev:s3"]
 description = "ローカル用の S3 互換ストレージ（s3rver）のみ起動"
 run = "s3rver -d .s3rver-data --configure-bucket yoyo-histories"
+
+[tasks."db:migrate"]
+description = "ローカルの D1 にマイグレーションを適用"
+run = "wrangler d1 migrations apply DB --local"
 
 [tasks.build]
 description = "web をビルド"
@@ -76,14 +80,22 @@ description = "web のテストを実行"
 dir = "web"
 run = "pnpm run test"
 
+[tasks."test:api"]
+description = "api のテストを実行（s3rver が起動していれば S3 のテストも実行）"
+run = "uv run pytest"
+
 [tasks.check]
 description = "lint:ci・format:ci・typecheck・test をまとめて実行"
 depends = ["lint:ci", "format:ci", "typecheck", "test"]
 
+[tasks."secrets:push"]
+description = ".env.prod を復号して，Worker のシークレットとして Cloudflare に登録"
+run = "sh scripts/with-env.sh prod wrangler secret bulk __ENV_FILE__"
+
 [tasks."env:set"]
-description = "環境変数を dotenvx で設定"
+description = "環境変数を dotenvx で設定（mise run env:set <local|prod> <KEY>）"
 run = "sh scripts/env.sh set"
 
 [tasks."env:read"]
-description = "環境変数を dotenvx で復号して表示"
+description = "環境変数を dotenvx で復号して表示（mise run env:read <local|prod> <KEY>）"
 run = "sh scripts/env.sh read"

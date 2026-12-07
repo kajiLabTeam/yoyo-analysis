@@ -4,8 +4,17 @@ version = "0.1.0"
 requires-python = ">=3.13"
 dependencies = [
     "fastapi",
+    "httpx",
+    "httpx-auth",
     "numpy",
+    "rsa",
+    "sqlalchemy",
+    "sqlalchemy-cloudflare-d1",
 ]
 
 [dependency-groups]
-dev = ["workers-py", "workers-runtime-sdk"]
+dev = ["pytest", "workers-py", "workers-runtime-sdk"]
+
+[tool.pytest.ini_options]
+pythonpath = ["api/src"]
+testpaths = ["api/tests"]
