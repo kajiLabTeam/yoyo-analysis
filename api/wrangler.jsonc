@@ -7,6 +7,9 @@
   "compatibility_flags": [
     "python_workers"
   ],
+  "observability": {
+    "enabled": true,
+  },
   "routes": [
     {
       "pattern": "yoyo.kajilab.dev",
