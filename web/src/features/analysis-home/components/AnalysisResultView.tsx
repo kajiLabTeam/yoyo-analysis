@@ -8,6 +8,7 @@ import {
   createSelfHeatmapOption,
 } from '../analysisChartOptions';
 import type { AnalysisResult } from '../analysisSchema';
+import { FingerMotionView } from './FingerMotionView';
 import { ResultComments } from './ResultComments';
 import { ResultMetrics } from './ResultMetrics';
 import { ResultSection } from './ResultSection';
@@ -35,13 +36,20 @@ export function AnalysisResultView({ result }: AnalysisResultViewProps) {
       <ResultSection title='指標'>
         <ResultMetrics result={result} />
       </ResultSection>
+      <ResultSection title='指の動き（3D）'>
+        <FingerMotionView times={charts.loop_plot.time} quaternions={result.quaternions} />
+      </ResultSection>
       <ResultSection title='ループ検出'>
         <Chart option={createLoopPlotOption(charts.loop_plot)} height={320} />
       </ResultSection>
-      <ResultSection title='ループ類似度（自分 vs 自分）'>
+      <ResultSection
+        title='ループ類似度（自分 vs 自分）'
+      >
         <Chart option={createSelfHeatmapOption(charts.self_heatmap.matrix)} height={480} />
       </ResultSection>
-      <ResultSection title='プロとの距離（ループごと）'>
+      <ResultSection
+        title='プロとの距離（ループごと）'
+      >
         <Chart option={createProHeatmapOption(charts.pro_heatmap.values)} height={200} />
       </ResultSection>
     </div>

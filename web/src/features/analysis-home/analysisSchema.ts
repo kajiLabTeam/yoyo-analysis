@@ -17,6 +17,8 @@ export const analysisResultSchema = v.object({
     }),
     radar: v.object({ labels: v.array(v.string()), values: numbers }),
   }),
+  // 時刻は loop_plot.time と同じ並びで，各要素は [w, x, y, z]
+  quaternions: v.array(v.tuple([v.number(), v.number(), v.number(), v.number()])),
   total_score: v.number(),
   score: v.number(),
   loop_count: v.number(),
