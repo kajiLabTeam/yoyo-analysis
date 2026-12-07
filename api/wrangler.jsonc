@@ -1,5 +1,6 @@
 {
   "$schema": "https://unpkg.com/wrangler@4.171.0/config-schema.json",
+  "account_id": "c74916ed7842fe6b335885c74c1a6eed",
   "name": "yoyo-analysis",
   "main": "src/main.py",
   "compatibility_date": "2026-12-07",
@@ -16,8 +17,7 @@
     {
       "binding": "DB",
       "database_name": "yoyo-analysis",
-      // ローカルでは使われない．デプロイ前に wrangler d1 create で作った ID に置き換えること
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "a9bd4178-c0d3-43f7-87fb-3d23b610914b",
       "migrations_dir": "migrations"
     }
   ],
@@ -26,5 +26,12 @@
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
     "run_worker_first": true
+  },
+  "vars": {
+    "S3_ACCESS_KEY_ID": "CHANGE_ME",
+    "S3_BUCKET": "yoyo-analysis",
+    "S3_ENDPOINT": "CHANGE_ME",
+    "S3_REGION": "CHANGE_ME",
+    "S3_SECRET_ACCESS_KEY": "CHANGE_ME",
   }
 }
