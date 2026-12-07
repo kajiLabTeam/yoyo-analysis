@@ -4,6 +4,7 @@ pnpm = "11"
 dotenvx = "2"
 uv = "0.13"
 "npm:wrangler" = "4"
+"npm:@20minutes/s3rver" = "5"
 
 [tasks.setup]
 description = "web・api の依存を導入"
@@ -30,6 +31,10 @@ run = "pnpm run dev"
 [tasks."dev:api"]
 description = "api のみ起動"
 run = "uv run pywrangler dev"
+
+[tasks."dev:s3"]
+description = "ローカル用の S3 互換ストレージ（s3rver）のみ起動"
+run = "s3rver -d .s3rver-data --configure-bucket yoyo-histories"
 
 [tasks.build]
 description = "web をビルド"
