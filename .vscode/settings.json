@@ -1,5 +1,4 @@
 {
-  "explorer.excludeGitIgnore": true,
   "[typescript]": {
     "editor.defaultFormatter": "oxc.oxc-vscode",
   },
@@ -8,5 +7,19 @@
   },
   "[python]": {
     "editor.defaultFormatter": "charliermarsh.ruff",
+  },
+  "files.exclude": {
+    "**/.mypy_cache": true,
+    "**/.pytest_cache": true,
+    "**/.s3rver-data": true,
+    "**/.venv-workers": true,
+    "**/__pycache__": true,
+  },
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    ".env.example": ".env.local, .env.prod",
+    "*.ts": "${capture}.test.ts",
+    "*.tsx": "${capture}.ts, *.test.tsx",
+    "package.json": "package-lock.json, yarn.lock, pnpm-lock.yaml, bun.lockb, bun.lock"
   }
 }
