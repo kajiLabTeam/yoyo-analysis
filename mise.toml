@@ -6,6 +6,12 @@ uv = "0.13"
 "npm:wrangler" = "4"
 "npm:@20minutes/s3rver" = "5"
 
+[settings]
+experimental = true
+
+[hooks]
+postinstall = "mise run setup"
+
 [tasks.setup]
 description = "web・api の依存を導入"
 depends = ["setup:*"]
