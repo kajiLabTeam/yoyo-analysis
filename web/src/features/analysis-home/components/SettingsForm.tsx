@@ -2,10 +2,13 @@ import { SelectField } from '#/components/ui/SelectField';
 import { css } from '#/styled-system/css';
 
 import { HAND_OPTIONS, PLAYER_OPTIONS, TRICK_OPTIONS } from '../options';
+import type { AnalysisSettings } from '../types';
 import { AutoModeToggles } from './AutoModeToggles';
 import { DebugModeToggle } from './DebugModeToggle';
 
 interface SettingsFormProps {
+  settings: AnalysisSettings;
+  onSettingsChanged: (settings: AnalysisSettings) => void;
   isAutoRestartEnabled: boolean;
   isAutoStopEnabled: boolean;
   onAutoRestartChanged: (isEnabled: boolean) => void;
@@ -15,6 +18,8 @@ interface SettingsFormProps {
 }
 
 export function SettingsForm({
+  settings,
+  onSettingsChanged,
   isAutoRestartEnabled,
   isAutoStopEnabled,
   onAutoRestartChanged,
@@ -36,9 +41,27 @@ export function SettingsForm({
         boxShadow: '0 1px 3px rgba(17, 24, 39, 0.06)',
       })}
     >
-      <SelectField id='handSelect' label='使用する手' options={HAND_OPTIONS} />
-      <SelectField id='trickSelect' label='技能評価するトリック' options={TRICK_OPTIONS} />
-      <SelectField id='playerSelect' label='比較する競技プレイヤー' options={PLAYER_OPTIONS} />
+      <SelectField
+        id='handSelect'
+        label='使用する手'
+        options={HAND_OPTIONS}
+        value={settings.hand}
+        onValueChanged={(hand) => onSettingsChanged({ ...settings, hand })}
+      />
+      <SelectField
+        id='trickSelect'
+        label='技能評価するトリック'
+        options={TRICK_OPTIONS}
+        value={settings.trick}
+        onValueChanged={(trick) => onSettingsChanged({ ...settings, trick })}
+      />
+      <SelectField
+        id='playerSelect'
+        label='比較する競技プレイヤー'
+        options={PLAYER_OPTIONS}
+        value={settings.player}
+        onValueChanged={(player) => onSettingsChanged({ ...settings, player })}
+      />
       <AutoModeToggles
         isAutoRestartEnabled={isAutoRestartEnabled}
         isAutoStopEnabled={isAutoStopEnabled}

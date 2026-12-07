@@ -7,6 +7,7 @@ import { SensingActions } from './SensingActions';
 interface ActionButtonsProps {
   status: SensorStatus;
   onSensingStarted: () => void;
+  onSensingReset: () => void;
   onSensingStopped: () => void;
   onSensingCancelled: () => void;
   onSensingRestarted: () => void;
@@ -15,6 +16,7 @@ interface ActionButtonsProps {
 export function ActionButtons({
   status,
   onSensingStarted,
+  onSensingReset,
   onSensingStopped,
   onSensingCancelled,
   onSensingRestarted,
@@ -32,6 +34,12 @@ export function ActionButtons({
       );
     case 'idle':
     case 'stopped':
-      return <IdleActions hasSensed={status === 'stopped'} onSensingStarted={onSensingStarted} />;
+      return (
+        <IdleActions
+          hasSensed={status === 'stopped'}
+          onSensingStarted={onSensingStarted}
+          onSensingReset={onSensingReset}
+        />
+      );
   }
 }

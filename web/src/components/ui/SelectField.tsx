@@ -9,9 +9,11 @@ interface SelectFieldProps {
   id: string;
   label: string;
   options: readonly SelectOption[];
+  value: string;
+  onValueChanged: (value: string) => void;
 }
 
-export function SelectField({ id, label, options }: SelectFieldProps) {
+export function SelectField({ id, label, options, value, onValueChanged }: SelectFieldProps) {
   return (
     <div
       className={css({
@@ -30,6 +32,8 @@ export function SelectField({ id, label, options }: SelectFieldProps) {
       </label>
       <select
         id={id}
+        value={value}
+        onChange={(event) => onValueChanged(event.target.value)}
         className={css({
           width: '100%',
           padding: '10px 12px',

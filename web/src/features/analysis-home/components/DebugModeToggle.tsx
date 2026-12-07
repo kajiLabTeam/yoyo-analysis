@@ -21,7 +21,7 @@ export function DebugModeToggle({ isDebugMode, onDebugModeChanged }: DebugModeTo
       </label>
       <InfoTooltip
         label='デバッグモード'
-        description='センサーに接続せず，擬似データでセンシングを試せます．計測中に「静止」「動作」「衝撃」を切り替えて，自動やり直し・自動終了を確認できます．'
+        description='センサーに接続せず，記録済みのデータ（CSV）を再生してセンシングを試せます．計測中に「静止」「衝撃」を送り，自動やり直し・自動終了を確認できます．'
       />
     </div>
   );

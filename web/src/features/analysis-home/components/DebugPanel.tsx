@@ -31,7 +31,7 @@ export function DebugPanel({
         デバッグ操作（擬似センサー）
       </h2>
       <p className={css({ fontSize: '13px', color: '#6b7280', marginBottom: '8px' })}>
-        現在の動き: {motion === 'still' ? '静止' : '動作'}
+        現在の動き: {motion === 'still' ? '静止' : '記録データを再生中'}
       </p>
       <Button disabled={!isSensing || motion === 'still'} onClick={() => onMotionChanged('still')}>
         静止
@@ -40,7 +40,7 @@ export function DebugPanel({
         disabled={!isSensing || motion === 'swinging'}
         onClick={() => onMotionChanged('swinging')}
       >
-        動作
+        再生
       </Button>
       <Button variant='danger' disabled={!isSensing} onClick={onImpactTriggered}>
         衝撃

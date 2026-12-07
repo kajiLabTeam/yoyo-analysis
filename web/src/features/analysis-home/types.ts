@@ -9,3 +9,9 @@ export interface SensorSample {
 }
 
 export type SensorStatus = 'idle' | 'connecting' | 'sensing' | 'stopped';
+
+export interface AnalysisSettings {
+  hand: string;
+  trick: string;
+  player: string;
+}

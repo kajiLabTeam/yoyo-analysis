@@ -5,6 +5,7 @@ import type { AutoModeAction, AutoModeState } from '../autoMode';
 import type { SimulatedSignal } from '../simulatedSignal';
 import { createBluetoothSource } from '../sources/bluetoothSource';
 import type { SensorSource } from '../sources/SensorSource';
+import { loadRecording } from '../recording';
 import { createSimulatedSource } from '../sources/simulatedSource';
 import type { SensorSample, SensorStatus } from '../types';
 
@@ -19,6 +20,7 @@ export interface UseSensorOptions {
   isAutoRestartEnabled: boolean;
   isAutoStopEnabled: boolean;
   isDebugMode: boolean;
+  onSensingFinished: (samples: readonly SensorSample[]) => void;
 }
 
 export interface UseSensorResult {
@@ -31,6 +33,7 @@ export interface UseSensorResult {
   start: () => Promise<void>;
   stop: () => Promise<void>;
   cancel: () => Promise<void>;
+  reset: () => void;
   restart: () => Promise<void>;
   changeDebugMotion: (motion: DebugMotion) => void;
   triggerDebugImpact: () => void;
@@ -45,6 +48,7 @@ export function useSensor({
   isAutoRestartEnabled,
   isAutoStopEnabled,
   isDebugMode,
+  onSensingFinished,
 }: UseSensorOptions): UseSensorResult {
   const [status, setStatus] = useState<SensorStatus>('idle');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -60,8 +64,13 @@ export function useSensor({
   // 停止処理中にも通知が届くため，自動操作の多重実行を防ぐ
   const isAutoActionRunningRef = useRef(false);
   // 通知ハンドラは安定した参照が必要なため，最新の設定と自動操作は ref 経由で参照する
-  const optionsRef = useRef({ isAutoRestartEnabled, isAutoStopEnabled, isDebugMode });
-  optionsRef.current = { isAutoRestartEnabled, isAutoStopEnabled, isDebugMode };
+  const optionsRef = useRef({
+    isAutoRestartEnabled,
+    isAutoStopEnabled,
+    isDebugMode,
+    onSensingFinished,
+  });
+  optionsRef.current = { isAutoRestartEnabled, isAutoStopEnabled, isDebugMode, onSensingFinished };
   const runAutoActionRef = useRef<(action: AutoModeAction) => void>(() => {});
 
   const bluetoothSourceRef = useRef<SensorSource | null>(null);
@@ -96,9 +105,11 @@ export function useSensor({
 
   const selectSource = useCallback((): SensorSource => {
     if (optionsRef.current.isDebugMode) {
-      simulatedSourceRef.current ??= createSimulatedSource(() =>
-        performance.now() < impactUntilRef.current ? 'impact' : debugMotionRef.current,
-      );
+      simulatedSourceRef.current ??= createSimulatedSource({
+        getSignal: () =>
+          performance.now() < impactUntilRef.current ? 'impact' : debugMotionRef.current,
+        loadRecording,
+      });
       return simulatedSourceRef.current;
     }
     bluetoothSourceRef.current ??= createBluetoothSource();
@@ -134,6 +145,7 @@ export function useSensor({
   const stop = useCallback(async () => {
     await halt();
     setStatus('stopped');
+    optionsRef.current.onSensingFinished([...samplesRef.current]);
   }, [halt]);
 
   const cancel = useCallback(async () => {
@@ -142,6 +154,14 @@ export function useSensor({
     setSampleCount(0);
     setRecentSamples([]);
   }, [halt]);
+
+  // 停止済みの状態から，最初に開いた画面（待機）へ戻す
+  const reset = useCallback(() => {
+    setStatus('idle');
+    setErrorMessage(null);
+    setSampleCount(0);
+    setRecentSamples([]);
+  }, []);
 
   const restart = useCallback(async () => {
     await halt();
@@ -184,6 +204,7 @@ export function useSensor({
     start,
     stop,
     cancel,
+    reset,
     restart,
     changeDebugMotion,
     triggerDebugImpact,

@@ -20,14 +20,6 @@ describe('createSimulatedSample', () => {
     expect(norm(sample)).toBeGreaterThan(RESTART_NORM_THRESHOLD);
   });
 
-  it('動作は，静止にも衝撃にもならない大きさを保つ', () => {
-    const norms = Array.from({ length: 200 }, (_, index) =>
-      norm(createSimulatedSample({ elapsedMilliseconds: index * 20, signal: 'swinging' })),
-    );
-
-    expect(Math.max(...norms)).toBeLessThan(RESTART_NORM_THRESHOLD);
-  });
-
   it('経過時間をそのままサンプルの時刻にする', () => {
     const sample = createSimulatedSample({ elapsedMilliseconds: 4200, signal: 'still' });
 

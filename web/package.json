@@ -26,7 +26,8 @@
     "echarts-for-react": "^3.1.0",
     "lucide-react": "^1.88.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "valibot": "^1.6.0"
   },
   "devDependencies": {
     "@pandacss/dev": "^2.6.0",
