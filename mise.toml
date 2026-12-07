@@ -43,6 +43,11 @@ description = "ローカルの D1 にマイグレーションを適用"
 dir = "api"
 run = "wrangler d1 migrations apply DB --local"
 
+[tasks."db:migrate:remote"]
+description = "リモート（本番）の D1 にマイグレーションを適用"
+dir = "api"
+run = "wrangler d1 migrations apply DB --remote"
+
 [tasks.build]
 description = "web をビルド"
 dir = "web"
