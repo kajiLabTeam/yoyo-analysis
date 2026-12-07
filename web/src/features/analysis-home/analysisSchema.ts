@@ -34,6 +34,12 @@ export const analysisResultSchema = v.object({
     weaknesses: v.array(v.string()),
     suggestions: v.array(v.string()),
   }),
+  // 解析 API が実際に評価した条件．履歴の技・利き手・プロはここから取る
+  debug_pro_data: v.object({
+    trick: v.string(),
+    hand: v.string(),
+    player: v.nullable(v.string()),
+  }),
 });
 
 export type AnalysisResult = v.InferOutput<typeof analysisResultSchema>;

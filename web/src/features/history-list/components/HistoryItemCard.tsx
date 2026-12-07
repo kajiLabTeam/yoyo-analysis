@@ -1,26 +1,49 @@
 import { useState } from 'react';
 
+import { Button } from '#/components/ui/Button';
 import { Card } from '#/components/ui/Card';
 import { css } from '#/styled-system/css';
 
-import type { HistoryItem } from '../types';
+import { createHistoryName } from '../historyName';
+import { useHistoryItemActions } from '../hooks/useHistoryItemActions';
+import type { HistoryItem, VideoChange } from '../types';
 import { HistoryDetailView } from './HistoryDetailView';
+import { HistoryVideoPanel } from './HistoryVideoPanel';
+import { HistoryErrorMessage } from './HistoryErrorMessage';
 
 interface HistoryItemCardProps {
   item: HistoryItem;
+  onHistoryDeleted: (historyId: string) => void;
+  onVideoChanged: (change: VideoChange) => void;
 }
 
-export function HistoryItemCard({ item }: HistoryItemCardProps) {
+export function HistoryItemCard({ item, onHistoryDeleted, onVideoChanged }: HistoryItemCardProps) {
   const [isOpen, setIsOpen] = useState(false);
+  // 処理中の状態とエラーは履歴 1 件ごとに持つため，カード自身が hook を呼ぶ
+  const { isBusy, errorMessage, deleteHistory, uploadVideo, deleteVideo } = useHistoryItemActions({
+    historyId: item.id,
+    onHistoryDeleted,
+    onVideoChanged,
+  });
 
   function handleDetailToggle() {
     setIsOpen((current) => !current);
   }
 
+  function handleHistoryDelete() {
+    if (!window.confirm(`「${createHistoryName(item)}」を削除します．よろしいですか？`)) return;
+    deleteHistory();
+  }
+
   return (
     <Card>
-      <p className={css({ fontSize: '13px', color: '#6b7280' })}>{item.timestamp}</p>
-      <h2 className={css({ fontSize: '20px', fontWeight: '700', margin: '4px 0' })}>{item.name}</h2>
+      <p className={css({ fontSize: '13px', color: '#6b7280' })}>
+        {new Date(item.createdAt).toLocaleString('ja-JP')}
+      </p>
+      <h2 className={css({ fontSize: '20px', fontWeight: '700', margin: '4px 0' })}>
+        {createHistoryName(item)}
+      </h2>
+      <p className={css({ fontSize: '13px', color: '#6b7280' })}>{item.trick}</p>
       <p
         className={css({ fontSize: '18px', fontWeight: '600', color: '#111827', marginTop: '8px' })}
       >
@@ -44,7 +67,24 @@ export function HistoryItemCard({ item }: HistoryItemCardProps) {
       >
         {isOpen ? '▲ 閉じる' : '▼ 詳細を開く'}
       </button>
-      {isOpen && <HistoryDetailView detail={item.detail} />}
+      {isOpen && (
+        <>
+          <HistoryDetailView item={item} />
+          <HistoryVideoPanel
+            historyId={item.id}
+            hasVideo={item.videoContentType !== null}
+            isBusy={isBusy}
+            onVideoSelected={uploadVideo}
+            onVideoDeleted={deleteVideo}
+          />
+          <div className={css({ marginTop: '16px' })}>
+            <Button variant='danger' disabled={isBusy} onClick={handleHistoryDelete}>
+              この履歴を削除
+            </Button>
+          </div>
+        </>
+      )}
+      {errorMessage && <HistoryErrorMessage message={errorMessage} />}
     </Card>
   );
 }

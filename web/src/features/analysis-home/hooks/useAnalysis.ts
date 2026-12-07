@@ -7,7 +7,7 @@ import type { AnalysisSettings, SensorSample } from '../types';
 export type AnalysisState =
   | { status: 'idle' }
   | { status: 'analyzing' }
-  | { status: 'done'; result: AnalysisResult }
+  | { status: 'done'; result: AnalysisResult; samples: readonly SensorSample[] }
   | { status: 'failed'; message: string };
 
 interface AnalyzeParams {
@@ -34,7 +34,8 @@ export function useAnalysis(): UseAnalysisResult {
     setState({ status: 'analyzing' });
     try {
       const result = await requestAnalysis(params);
-      if (generation === generationRef.current) setState({ status: 'done', result });
+      if (generation === generationRef.current)
+        setState({ status: 'done', result, samples: params.samples });
     } catch (error) {
       if (generation !== generationRef.current) return;
       const message = error instanceof Error ? error.message : String(error);
