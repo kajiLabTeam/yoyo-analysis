@@ -16,5 +16,5 @@ dependencies = [
 dev = ["pytest", "workers-py", "workers-runtime-sdk"]
 
 [tool.pytest.ini_options]
-pythonpath = ["api/src"]
-testpaths = ["api/tests"]
+pythonpath = ["src"]
+testpaths = ["tests"]

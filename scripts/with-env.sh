@@ -2,10 +2,10 @@
 # .env.<local|prod> を dotenvx で復号し，一時ファイルに書いて，その path を渡してコマンドを実行する．
 # 一時ファイルは，コマンドの終了時に消す．復号鍵はリポジトリのルートの .env.keys を使う．
 #
-# 使い方（リポジトリのルートで実行する）：
-#   sh scripts/with-env.sh <local|prod> <コマンド> [引数...]
+# 使い方（path は実行場所からの相対．例は api/ で実行する場合）：
+#   sh ../scripts/with-env.sh <local|prod> <コマンド> [引数...]
 # コマンドの引数に含まれる __ENV_FILE__ は，復号した一時ファイルの path に置き換える．
-#   例：sh scripts/with-env.sh local uv run pywrangler dev --env-file __ENV_FILE__
+#   例：sh ../scripts/with-env.sh local uv run pywrangler dev --env-file __ENV_FILE__
 
 set -eu
 

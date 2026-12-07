@@ -11,7 +11,7 @@
 | `docs/`      | ドキュメント                               |
 
 - pnpm は `web/` の中でのみ使う（[web/pnpm-workspace.yaml](web/pnpm-workspace.yaml)）
-- `api/` は Python で，uv で管理し，`pyproject.toml` はリポジトリのトップに置く（[pyproject.toml](pyproject.toml)）
+- `api/` は Python で，uv で管理し，`pyproject.toml`・`uv.lock`・`pylock.toml`・`wrangler.jsonc` は `api/` に置く（[api/pyproject.toml](api/pyproject.toml)）。pywrangler は `pyproject.toml` と同じ場所の `wrangler.jsonc` を探すため
 - oxlint・oxfmt は `web/` の依存で，対象も `web/` のみ
 - ツールのバージョンは [mise.toml](mise.toml) で管理
 

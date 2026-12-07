@@ -1,7 +1,7 @@
 {
   "$schema": "https://unpkg.com/wrangler@4.171.0/config-schema.json",
   "name": "yoyo-analysis",
-  "main": "api/src/main.py",
+  "main": "src/main.py",
   "compatibility_date": "2026-12-07",
   "compatibility_flags": [
     "python_workers"
@@ -18,11 +18,11 @@
       "database_name": "yoyo-analysis",
       // ローカルでは使われない．デプロイ前に wrangler d1 create で作った ID に置き換えること
       "database_id": "00000000-0000-0000-0000-000000000000",
-      "migrations_dir": "api/migrations"
+      "migrations_dir": "migrations"
     }
   ],
   "assets": {
-    "directory": "web/dist",
+    "directory": "../web/dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
     "run_worker_first": [
