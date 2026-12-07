@@ -10,33 +10,68 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as HistoryIndexRouteImport } from './routes/history/index'
+import { Route as HistoryGraphRouteImport } from './routes/history/graph'
+import { Route as HistorySurveySummaryRouteImport } from './routes/history/survey-summary'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HistoryIndexRoute = HistoryIndexRouteImport.update({
+  id: '/history/',
+  path: '/history/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoryGraphRoute = HistoryGraphRouteImport.update({
+  id: '/history/graph',
+  path: '/history/graph',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistorySurveySummaryRoute = HistorySurveySummaryRouteImport.update({
+  id: '/history/survey-summary',
+  path: '/history/survey-summary',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/history/graph': typeof HistoryGraphRoute
+  '/history/survey-summary': typeof HistorySurveySummaryRoute
+  '/history/': typeof HistoryIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/history/graph': typeof HistoryGraphRoute
+  '/history/survey-summary': typeof HistorySurveySummaryRoute
+  '/history': typeof HistoryIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/history/graph': typeof HistoryGraphRoute
+  '/history/survey-summary': typeof HistorySurveySummaryRoute
+  '/history/': typeof HistoryIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/history/graph' | '/history/survey-summary' | '/history/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/history/graph' | '/history/survey-summary' | '/history'
+  id:
+    | '__root__'
+    | '/'
+    | '/history/graph'
+    | '/history/survey-summary'
+    | '/history/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  HistoryGraphRoute: typeof HistoryGraphRoute
+  HistorySurveySummaryRoute: typeof HistorySurveySummaryRoute
+  HistoryIndexRoute: typeof HistoryIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +83,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/history/': {
+      id: '/history/'
+      path: '/history'
+      fullPath: '/history/'
+      preLoaderRoute: typeof HistoryIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/history/graph': {
+      id: '/history/graph'
+      path: '/history/graph'
+      fullPath: '/history/graph'
+      preLoaderRoute: typeof HistoryGraphRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/history/survey-summary': {
+      id: '/history/survey-summary'
+      path: '/history/survey-summary'
+      fullPath: '/history/survey-summary'
+      preLoaderRoute: typeof HistorySurveySummaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  HistoryGraphRoute: HistoryGraphRoute,
+  HistorySurveySummaryRoute: HistorySurveySummaryRoute,
+  HistoryIndexRoute: HistoryIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

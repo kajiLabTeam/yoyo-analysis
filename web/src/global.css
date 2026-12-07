@@ -1,1 +1,12 @@
 @layer reset, base, tokens, recipes, utilities;
+
+@layer base {
+  body {
+    margin: 0;
+    color: #111827;
+    background-color: #fff;
+    font-family: 'Hiragino Sans', 'Noto Sans JP', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+}
