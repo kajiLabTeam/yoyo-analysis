@@ -3,8 +3,25 @@ import { css } from '#/styled-system/css';
 
 import { HAND_OPTIONS, PLAYER_OPTIONS, TRICK_OPTIONS } from '../options';
 import { AutoModeToggles } from './AutoModeToggles';
+import { DebugModeToggle } from './DebugModeToggle';
 
-export function SettingsForm() {
+interface SettingsFormProps {
+  isAutoRestartEnabled: boolean;
+  isAutoStopEnabled: boolean;
+  onAutoRestartChanged: (isEnabled: boolean) => void;
+  onAutoStopChanged: (isEnabled: boolean) => void;
+  isDebugMode: boolean;
+  onDebugModeChanged: (isDebugMode: boolean) => void;
+}
+
+export function SettingsForm({
+  isAutoRestartEnabled,
+  isAutoStopEnabled,
+  onAutoRestartChanged,
+  onAutoStopChanged,
+  isDebugMode,
+  onDebugModeChanged,
+}: SettingsFormProps) {
   return (
     <div
       className={css({
@@ -22,7 +39,13 @@ export function SettingsForm() {
       <SelectField id='handSelect' label='使用する手' options={HAND_OPTIONS} />
       <SelectField id='trickSelect' label='技能評価するトリック' options={TRICK_OPTIONS} />
       <SelectField id='playerSelect' label='比較する競技プレイヤー' options={PLAYER_OPTIONS} />
-      <AutoModeToggles />
+      <AutoModeToggles
+        isAutoRestartEnabled={isAutoRestartEnabled}
+        isAutoStopEnabled={isAutoStopEnabled}
+        onAutoRestartChanged={onAutoRestartChanged}
+        onAutoStopChanged={onAutoStopChanged}
+      />
+      <DebugModeToggle isDebugMode={isDebugMode} onDebugModeChanged={onDebugModeChanged} />
     </div>
   );
 }
