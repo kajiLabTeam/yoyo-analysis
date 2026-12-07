@@ -1,12 +1,23 @@
 {
-  "name": "yoyo-analysis-api",
+  "$schema": "https://unpkg.com/wrangler@4.171.0/config-schema.json",
+  "name": "yoyo-analysis",
   "main": "api/src/main.py",
   "compatibility_date": "2026-12-07",
-  "compatibility_flags": ["python_workers"],
+  "compatibility_flags": [
+    "python_workers"
+  ],
+  "routes": [
+    {
+      "pattern": "yoyo.kajilab.dev",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": "web/dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"],
-  },
+    "run_worker_first": [
+      "/api/*"
+    ]
+  }
 }
