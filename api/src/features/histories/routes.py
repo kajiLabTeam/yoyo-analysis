@@ -11,6 +11,7 @@ from features.histories.usecases.delete_video import delete_video
 from features.histories.usecases.get_history import get_history
 from features.histories.usecases.get_video import get_video
 from features.histories.usecases.list_histories import list_histories
+from features.histories.usecases.list_user_names import list_user_names
 from lib.s3 import S3Client
 
 router = APIRouter(prefix="/histories", dependencies=[Depends(require_admin)])
@@ -24,6 +25,12 @@ async def get_histories(
     limit: int = Query(20, ge=1, le=100), cursor: str | None = None, session: Session = Depends(get_session)
 ) -> dict:
     return list_histories(session, limit, cursor)
+
+
+# `/{history_id}` に取り込まれないよう，その前に定義する
+@router.get("/user-names")
+async def get_user_names(session: Session = Depends(get_session)) -> dict:
+    return list_user_names(session)
 
 
 @router.post("", status_code=201)

@@ -200,3 +200,10 @@ def test_video_content_type_is_normalized(client):
         f"/api/histories/{history_id}/videos", content=b"x", headers={"content-type": "Video/MP4; codecs=avc1"}
     )
     assert response.json() == {"video_content_type": "video/mp4"}
+
+
+def test_list_user_names_returns_unique_sorted_names(client, storage):
+    create(client, user_name="b")
+    create(client, user_name="a")
+    create(client, user_name="b")
+    assert client.get("/api/histories/user-names").json() == {"items": ["a", "b"]}

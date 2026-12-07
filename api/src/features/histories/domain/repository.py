@@ -56,6 +56,11 @@ def list_history_page(session: Session, limit: int, cursor: str | None) -> Histo
     return HistoryPage(items, next_cursor)
 
 
+def list_user_names(session: Session) -> list[str]:
+    """履歴にあるユーザ名を，重複なしで昇順に返す．"""
+    return list(session.scalars(select(History.user_name).distinct().order_by(History.user_name)))
+
+
 def delete_history_row(session: Session, history: History) -> None:
     session.delete(history)
     session.commit()
