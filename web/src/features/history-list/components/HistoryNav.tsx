@@ -5,7 +5,6 @@ export function HistoryNav() {
     <nav>
       <ButtonLink to='/'>戻る</ButtonLink>
       <ButtonLink to='/history/graph'>技能推移を見る</ButtonLink>
-      <ButtonLink to='/history/survey-summary'>アンケートの集計結果を見る</ButtonLink>
     </nav>
   );
 }

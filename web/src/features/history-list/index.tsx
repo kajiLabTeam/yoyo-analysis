@@ -8,7 +8,8 @@ import { HistoryNav } from './components/HistoryNav';
 import { useHistoryList } from './hooks/useHistoryList';
 import type { HistoryPage } from './types';
 
-export { fetchHistoryPage } from './historyApi';
+export { fetchAllHistoryItems, fetchHistoryPage, fetchUserNames } from './historyApi';
+export type { HistoryItem } from './types';
 export { HistoryLoadError };
 
 interface HistoryListProps {

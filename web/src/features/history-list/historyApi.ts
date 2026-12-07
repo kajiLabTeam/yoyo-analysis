@@ -1,13 +1,19 @@
 import * as v from 'valibot';
 
+import { chartsSchema } from '#/features/analysis-charts';
+import type { AnalysisCharts } from '#/features/analysis-charts';
+
 import { historyPageSchema } from './historySchema';
-import type { HistoryPage } from './types';
+import type { HistoryItem, HistoryPage } from './types';
 
 interface FetchHistoryPageParams {
   cursor: string | null;
+  limit?: number;
 }
 
 const PAGE_SIZE = 20;
+// API が受け付ける 1 回あたりの最大件数
+const MAX_PAGE_SIZE = 100;
 
 /** エラー応答の `detail` から，利用者に見せるメッセージを作る． */
 async function readErrorMessage({
@@ -41,13 +47,49 @@ async function requestApi({
 }
 
 /** 履歴の一覧を新しい順に取得する．失敗時は利用者に見せられるメッセージの例外を投げる． */
-export async function fetchHistoryPage({ cursor }: FetchHistoryPageParams): Promise<HistoryPage> {
-  const query = new URLSearchParams({ limit: String(PAGE_SIZE) });
+export async function fetchHistoryPage({
+  cursor,
+  limit = PAGE_SIZE,
+}: FetchHistoryPageParams): Promise<HistoryPage> {
+  const query = new URLSearchParams({ limit: String(limit) });
   if (cursor) query.set('cursor', cursor);
   const response = await requestApi({ input: `/api/histories?${query}`, action: '履歴の取得' });
   const parsed = v.safeParse(historyPageSchema, await response.json());
   if (!parsed.success) throw new Error('履歴の形式が想定と異なります．');
   return parsed.output;
+}
+
+/** すべての履歴を，最後のページまで続けて取得する．失敗時は利用者に見せられるメッセージの例外を投げる． */
+export async function fetchAllHistoryItems(): Promise<readonly HistoryItem[]> {
+  return fetchHistoryItemsFrom(null);
+}
+
+async function fetchHistoryItemsFrom(cursor: string | null): Promise<readonly HistoryItem[]> {
+  const page = await fetchHistoryPage({ cursor, limit: MAX_PAGE_SIZE });
+  if (page.nextCursor === null) return page.items;
+  return [...page.items, ...(await fetchHistoryItemsFrom(page.nextCursor))];
+}
+
+/** 履歴にあるユーザ名の一覧を取得する．失敗時は利用者に見せられるメッセージの例外を投げる． */
+export async function fetchUserNames(): Promise<readonly string[]> {
+  const response = await requestApi({
+    input: '/api/histories/user-names',
+    action: 'ユーザ名の取得',
+  });
+  const parsed = v.safeParse(v.object({ items: v.array(v.string()) }), await response.json());
+  if (!parsed.success) throw new Error('ユーザ名の形式が想定と異なります．');
+  return parsed.output.items;
+}
+
+/** 履歴 1 件のチャートを取得する．失敗時は利用者に見せられるメッセージの例外を投げる． */
+export async function fetchHistoryCharts(historyId: string): Promise<AnalysisCharts> {
+  const response = await requestApi({
+    input: `/api/histories/${encodeURIComponent(historyId)}`,
+    action: 'チャートの取得',
+  });
+  const parsed = v.safeParse(v.object({ charts: chartsSchema }), await response.json());
+  if (!parsed.success) throw new Error('チャートの形式が想定と異なります．');
+  return parsed.output.charts;
 }
 
 /** 履歴を削除する．動画があれば一緒に削除される． */

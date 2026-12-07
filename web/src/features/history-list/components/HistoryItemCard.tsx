@@ -5,8 +5,10 @@ import { Card } from '#/components/ui/Card';
 import { css } from '#/styled-system/css';
 
 import { createHistoryName } from '../historyName';
+import { useHistoryCharts } from '../hooks/useHistoryCharts';
 import { useHistoryItemActions } from '../hooks/useHistoryItemActions';
 import type { HistoryItem, VideoChange } from '../types';
+import { HistoryChartsPanel } from './HistoryChartsPanel';
 import { HistoryDetailView } from './HistoryDetailView';
 import { HistoryVideoPanel } from './HistoryVideoPanel';
 import { HistoryErrorMessage } from './HistoryErrorMessage';
@@ -26,7 +28,10 @@ export function HistoryItemCard({ item, onHistoryDeleted, onVideoChanged }: Hist
     onVideoChanged,
   });
 
+  const charts = useHistoryCharts(item.id);
+
   function handleDetailToggle() {
+    if (!isOpen) charts.load();
     setIsOpen((current) => !current);
   }
 
@@ -70,6 +75,7 @@ export function HistoryItemCard({ item, onHistoryDeleted, onVideoChanged }: Hist
       {isOpen && (
         <>
           <HistoryDetailView item={item} />
+          <HistoryChartsPanel state={charts.state} />
           <HistoryVideoPanel
             historyId={item.id}
             hasVideo={item.videoContentType !== null}
