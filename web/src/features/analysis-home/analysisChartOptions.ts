@@ -87,7 +87,7 @@ export function createSelfHeatmapOption(matrix: readonly (readonly number[])[]):
     visualMap: {
       min: Math.min(...values),
       max: Math.max(...values),
-      calculable: true,
+      calculable: false,
       orient: 'horizontal',
       left: 'center',
       bottom: 8,
@@ -116,7 +116,7 @@ export function createProHeatmapOption(values: readonly number[]): EChartsCoreOp
     visualMap: {
       min: Math.min(...values),
       max: Math.max(...values),
-      calculable: true,
+      calculable: false,
       orient: 'horizontal',
       left: 'center',
       bottom: 8,

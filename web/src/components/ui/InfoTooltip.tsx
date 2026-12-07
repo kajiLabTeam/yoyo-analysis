@@ -54,6 +54,7 @@ export function InfoTooltip({ label, description }: InfoTooltipProps) {
           pointerEvents: 'none',
           transition: 'opacity 0.15s',
           textAlign: 'left',
+          whiteSpace: 'pre-line',
         })}
       >
         {description}

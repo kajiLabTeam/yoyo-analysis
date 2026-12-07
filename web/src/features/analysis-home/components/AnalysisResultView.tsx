@@ -44,11 +44,13 @@ export function AnalysisResultView({ result }: AnalysisResultViewProps) {
       </ResultSection>
       <ResultSection
         title='ループ類似度（自分 vs 自分）'
+        description={'ループ類似度（自己比較）：\ni周目とj周目の類似度。\n青=高い / 赤=低い'}
       >
         <Chart option={createSelfHeatmapOption(charts.self_heatmap.matrix)} height={480} />
       </ResultSection>
       <ResultSection
         title='プロとの距離（ループごと）'
+        description={'ループ類似度（プロ比較）：\n各ループとプロの類似度。\n対角が青いほど一致'}
       >
         <Chart option={createProHeatmapOption(charts.pro_heatmap.values)} height={200} />
       </ResultSection>
