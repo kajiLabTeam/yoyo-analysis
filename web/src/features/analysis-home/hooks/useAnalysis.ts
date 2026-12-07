@@ -17,12 +17,12 @@ interface AnalyzeParams {
 
 export interface UseAnalysisResult {
   state: AnalysisState;
-  analyze: (params: AnalyzeParams) => Promise<void>;
+  analyze: (params: AnalyzeParams) => Promise<AnalysisResult | undefined>;
   fail: (message: string) => void;
   reset: () => void;
 }
 
-/** センサーのサンプルを解析 API に送り，結果の状態を持つ． */
+/** センサーのサンプルを解析 API に送り，結果の状態を持つ．`analyze` は解析結果を返し，失敗や古い解析の場合は `undefined` を返す． */
 export function useAnalysis(): UseAnalysisResult {
   const [state, setState] = useState<AnalysisState>({ status: 'idle' });
   // 古い解析の応答が，新しい状態を上書きしないよう世代で区別する
@@ -34,12 +34,14 @@ export function useAnalysis(): UseAnalysisResult {
     setState({ status: 'analyzing' });
     try {
       const result = await requestAnalysis(params);
-      if (generation === generationRef.current)
-        setState({ status: 'done', result, samples: params.samples });
+      if (generation !== generationRef.current) return undefined;
+      setState({ status: 'done', result, samples: params.samples });
+      return result;
     } catch (error) {
-      if (generation !== generationRef.current) return;
+      if (generation !== generationRef.current) return undefined;
       const message = error instanceof Error ? error.message : String(error);
       setState({ status: 'failed', message });
+      return undefined;
     }
   }, []);
 

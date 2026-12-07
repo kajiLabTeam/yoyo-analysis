@@ -1,4 +1,5 @@
 import { SelectField } from '#/components/ui/SelectField';
+import { TextField } from '#/components/ui/TextField';
 import { css } from '#/styled-system/css';
 
 import { HAND_OPTIONS, PLAYER_OPTIONS, TRICK_OPTIONS } from '../options';
@@ -7,6 +8,9 @@ import { AutoModeToggles } from './AutoModeToggles';
 import { DebugModeToggle } from './DebugModeToggle';
 
 interface SettingsFormProps {
+  userName: string;
+  hasUserNameError: boolean;
+  onUserNameChanged: (userName: string) => void;
   settings: AnalysisSettings;
   onSettingsChanged: (settings: AnalysisSettings) => void;
   isAutoRestartEnabled: boolean;
@@ -18,6 +22,9 @@ interface SettingsFormProps {
 }
 
 export function SettingsForm({
+  userName,
+  hasUserNameError,
+  onUserNameChanged,
   settings,
   onSettingsChanged,
   isAutoRestartEnabled,
@@ -41,6 +48,14 @@ export function SettingsForm({
         boxShadow: '0 1px 3px rgba(17, 24, 39, 0.06)',
       })}
     >
+      <TextField
+        id='userNameInput'
+        label='ユーザ名'
+        value={userName}
+        maxLength={100}
+        errorMessage={hasUserNameError ? 'ユーザ名を入力してください' : undefined}
+        onValueChanged={onUserNameChanged}
+      />
       <SelectField
         id='handSelect'
         label='使用する手'

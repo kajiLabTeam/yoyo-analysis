@@ -19,6 +19,7 @@ interface SaveParams {
 export interface UseHistorySaveResult {
   state: HistorySaveState;
   save: (params: SaveParams) => Promise<void>;
+  reset: () => void;
 }
 
 /** 解析結果を履歴として保存し，保存の状態を持つ． */
@@ -38,5 +39,9 @@ export function useHistorySave(): UseHistorySaveResult {
     }
   }
 
-  return { state, save };
+  function reset() {
+    setState({ status: 'idle' });
+  }
+
+  return { state, save, reset };
 }

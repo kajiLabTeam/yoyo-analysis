@@ -1,22 +1,11 @@
 import * as v from 'valibot';
 
-const numbers = v.array(v.number());
+import { chartsSchema } from '#/features/analysis-charts';
+
 const nullableNumber = v.nullable(v.number());
 
 export const analysisResultSchema = v.object({
-  charts: v.object({
-    self_heatmap: v.object({ matrix: v.array(numbers) }),
-    pro_heatmap: v.object({ values: numbers }),
-    loop_plot: v.object({
-      axis: v.string(),
-      time: numbers,
-      gyro: numbers,
-      peaks: numbers,
-      valleys: numbers,
-      loops: v.array(v.tuple([v.number(), v.number()])),
-    }),
-    radar: v.object({ labels: v.array(v.string()), values: numbers }),
-  }),
+  charts: chartsSchema,
   // 時刻は loop_plot.time と同じ並びで，各要素は [w, x, y, z]
   quaternions: v.array(v.tuple([v.number(), v.number(), v.number(), v.number()])),
   total_score: v.number(),

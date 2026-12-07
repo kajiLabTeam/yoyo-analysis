@@ -1,14 +1,16 @@
 import type { AnalysisState } from '../hooks/useAnalysis';
+import type { HistorySaveState } from '../hooks/useHistorySave';
 import { AnalysisProgress } from './AnalysisProgress';
 import { AnalysisResultView } from './AnalysisResultView';
 import { ErrorMessage } from './ErrorMessage';
-import { SaveHistoryForm } from './SaveHistoryForm';
+import { SaveHistoryStatus } from './SaveHistoryStatus';
 
 interface AnalysisSectionProps {
   state: AnalysisState;
+  saveState: HistorySaveState;
 }
 
-export function AnalysisSection({ state }: AnalysisSectionProps) {
+export function AnalysisSection({ state, saveState }: AnalysisSectionProps) {
   switch (state.status) {
     case 'idle':
       return null;
@@ -20,7 +22,7 @@ export function AnalysisSection({ state }: AnalysisSectionProps) {
       return (
         <>
           <AnalysisResultView result={state.result} />
-          <SaveHistoryForm result={state.result} samples={state.samples} />
+          <SaveHistoryStatus state={saveState} />
         </>
       );
   }

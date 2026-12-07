@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { InfoTooltip } from '#/components/ui/InfoTooltip';
+import { InfoTooltip } from './InfoTooltip';
 import { css } from '#/styled-system/css';
 
 interface ResultSectionProps {

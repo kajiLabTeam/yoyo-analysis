@@ -19,18 +19,22 @@ const baseStyle = css({
   transition: 'background-color 0.15s, border-color 0.15s',
 });
 
+const DISABLED_STYLE = {
+  backgroundColor: '#f3f4f6',
+  color: '#9ca3af',
+  borderColor: '#e5e7eb',
+  cursor: 'not-allowed',
+} as const;
+
 // Panda CSS は静的解析でスタイルを抽出するため，バリアントごとに css() へリテラルで書く
 const defaultStyle = css({
   backgroundColor: '#fff',
   color: '#111827',
   borderColor: '#d1d5db',
   '&:hover': { backgroundColor: '#f9fafb', borderColor: '#9ca3af' },
-  '&:disabled': {
-    backgroundColor: '#f3f4f6',
-    color: '#9ca3af',
-    borderColor: '#e5e7eb',
-    cursor: 'not-allowed',
-  },
+  '&:disabled': DISABLED_STYLE,
+  '&[aria-disabled=true]': DISABLED_STYLE,
+  '&[aria-disabled=true]:hover': DISABLED_STYLE,
 });
 
 const primaryStyle = css({
@@ -38,12 +42,9 @@ const primaryStyle = css({
   color: '#fff',
   borderColor: '#2563eb',
   '&:hover': { backgroundColor: '#1d4ed8', borderColor: '#1d4ed8' },
-  '&:disabled': {
-    backgroundColor: '#f3f4f6',
-    color: '#9ca3af',
-    borderColor: '#e5e7eb',
-    cursor: 'not-allowed',
-  },
+  '&:disabled': DISABLED_STYLE,
+  '&[aria-disabled=true]': DISABLED_STYLE,
+  '&[aria-disabled=true]:hover': DISABLED_STYLE,
 });
 
 const dangerStyle = css({
@@ -51,12 +52,9 @@ const dangerStyle = css({
   color: '#dc2626',
   borderColor: '#fecaca',
   '&:hover': { backgroundColor: '#fef2f2' },
-  '&:disabled': {
-    backgroundColor: '#f3f4f6',
-    color: '#9ca3af',
-    borderColor: '#e5e7eb',
-    cursor: 'not-allowed',
-  },
+  '&:disabled': DISABLED_STYLE,
+  '&[aria-disabled=true]': DISABLED_STYLE,
+  '&[aria-disabled=true]:hover': DISABLED_STYLE,
 });
 
 const VARIANT_CLASS_NAMES = {

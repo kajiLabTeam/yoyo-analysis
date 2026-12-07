@@ -1,6 +1,6 @@
 import type { EChartsCoreOption } from 'echarts/core';
 
-import type { AnalysisResult } from './analysisSchema';
+import type { AnalysisCharts } from './chartsSchema';
 
 // matplotlib の coolwarm に近い配色
 const COOLWARM = ['#3b4cc0', '#dddddd', '#b40426'];
@@ -10,7 +10,7 @@ function createIndexLabels(count: number): string[] {
 }
 
 /** レーダーチャートの設定を作る．各指標は 0〜5 の値． */
-export function createRadarOption(radar: AnalysisResult['charts']['radar']): EChartsCoreOption {
+export function createRadarOption(radar: AnalysisCharts['radar']): EChartsCoreOption {
   return {
     tooltip: {},
     radar: {
@@ -30,9 +30,7 @@ export function createRadarOption(radar: AnalysisResult['charts']['radar']): ECh
 }
 
 /** ジャイロ波形に，検出したピーク・谷とループ区間を重ねた折れ線グラフの設定を作る． */
-export function createLoopPlotOption(
-  loopPlot: AnalysisResult['charts']['loop_plot'],
-): EChartsCoreOption {
+export function createLoopPlotOption(loopPlot: AnalysisCharts['loop_plot']): EChartsCoreOption {
   const { time, gyro, peaks, valleys, loops, axis } = loopPlot;
   const toPoints = (indexes: readonly number[]) =>
     indexes.map((index) => [time[index], gyro[index]]);

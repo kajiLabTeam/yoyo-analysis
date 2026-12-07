@@ -169,14 +169,13 @@ export function useSensor({
     await start();
   }, [halt, start]);
 
-  // CSV などセンサー以外から得たサンプルを，センシング終了後と同じ状態にして解析へ渡す
+  // CSV などセンサー以外から得たサンプルを，センシング終了後と同じ状態にする．履歴保存の対象外とするため，onSensingFinished は呼ばない
   const loadSamples = useCallback((samples: readonly SensorSample[]) => {
     samplesRef.current = [...samples];
     setErrorMessage(null);
     setSampleCount(samples.length);
     setRecentSamples([]);
     setStatus('stopped');
-    optionsRef.current.onSensingFinished([...samples]);
   }, []);
 
   const changeDebugMotion = useCallback((motion: DebugMotion) => {

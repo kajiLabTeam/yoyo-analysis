@@ -3,6 +3,7 @@ import { Button } from '#/components/ui/Button';
 import { ButtonLink } from '#/components/ui/ButtonLink';
 
 interface IdleActionsProps {
+  isStartInactive: boolean;
   hasSensed: boolean;
   onSensingStarted: () => void;
   onSensingReset: () => void;
@@ -10,14 +11,22 @@ interface IdleActionsProps {
 }
 
 export function IdleActions({
+  isStartInactive,
   hasSensed,
   onSensingStarted,
   onSensingReset,
   onCsvSelected,
 }: IdleActionsProps) {
+  const isStartBlocked = !hasSensed && isStartInactive;
+
   return (
     <div>
-      <Button variant='primary' onClick={hasSensed ? onSensingReset : onSensingStarted}>
+      <Button
+        variant='primary'
+        isInactive={isStartBlocked}
+        tooltip={isStartBlocked ? 'ユーザ名を入力してください' : undefined}
+        onClick={hasSensed ? onSensingReset : onSensingStarted}
+      >
         {hasSensed ? 'もう一度センシング' : '接続 & センシング開始'}
       </Button>
       <CsvFileButton onCsvSelected={onCsvSelected} />

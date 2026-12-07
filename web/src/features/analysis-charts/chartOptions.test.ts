@@ -5,7 +5,7 @@ import {
   createProHeatmapOption,
   createRadarOption,
   createSelfHeatmapOption,
-} from './analysisChartOptions';
+} from './chartOptions';
 
 describe('createRadarOption', () => {
   it('指標ごとに 0〜5 の軸を作る', () => {
