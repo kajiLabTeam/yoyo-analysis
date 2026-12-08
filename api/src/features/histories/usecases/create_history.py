@@ -1,6 +1,7 @@
 """POST /histories のハンドラ．解析結果と生サンプルを保存する．"""
 
 import json
+import logging
 from typing import Annotated, Any
 from uuid import uuid4
 
@@ -12,6 +13,8 @@ from sqlalchemy.orm import Session
 from features.histories.domain import keys, repository
 from features.histories.domain.cleanup import delete_objects_quietly
 from lib.s3 import S3Client
+
+logger = logging.getLogger(__name__)
 
 
 # NaN・Infinity は標準の JSON で表せず，保存後に読み出せなくなるため許さない
@@ -123,6 +126,7 @@ async def create_history(body: CreateHistoryRequest, session: Session, storage: 
         await delete_objects_quietly(storage, stored)
         raise HTTPException(409, "同じユーザ名・技・回数の履歴がすでにあります．もう一度保存してください") from error
     except Exception:
+        logger.exception("履歴の保存に失敗しました: %s", history_id)
         session.rollback()
         await delete_objects_quietly(storage, stored)
         raise

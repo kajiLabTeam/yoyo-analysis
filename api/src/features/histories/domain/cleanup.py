@@ -13,5 +13,5 @@ async def delete_objects_quietly(storage: S3Client, keys: Iterable[str]) -> None
     for key in keys:
         try:
             await storage.delete_object(key)
-        except StorageError:
-            logger.error("孤立したオブジェクトを削除できませんでした: %s", key)
+        except StorageError as error:
+            logger.error("孤立したオブジェクトを削除できませんでした: %s（原因: %s）", key, error)
