@@ -13,7 +13,7 @@ experimental = true
 postinstall = "mise run setup"
 
 [tasks.setup]
-description = "web・api の依存を導入"
+description = "web・api の依存を導入し，ローカルの D1 にマイグレーションを適用"
 depends = ["setup:*"]
 
 [tasks."setup:web"]
@@ -25,6 +25,10 @@ run = "pnpm i"
 description = "api の依存を導入"
 dir = "api"
 run = "uv sync"
+
+[tasks."setup:db"]
+description = "ローカルの D1 にマイグレーションを適用"
+depends = ["db:migrate"]
 
 [tasks.dev]
 description = "web・api を並列に起動"
