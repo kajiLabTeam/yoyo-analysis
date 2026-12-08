@@ -116,12 +116,15 @@ def _channel_distance_sum(a: Array, b: Array) -> float:
 
 
 def dtw_matrix(segments: list[Array]) -> Array:
-    """各ループ（形状 (長さ, チャンネル数)）の総当たりで，チャンネルごとの DTW 距離を合計した行列を返す．"""
+    """各ループ（形状 (長さ, チャンネル数)）の総当たりで，チャンネルごとの DTW 距離を合計した行列を返す．
+
+    計算量を減らすため，対角は 0 とし，上三角だけを計算して下三角へ写す（対称行列として扱う）．
+    """
     count = len(segments)
     mat = np.zeros((count, count))
     for a in range(count):
-        for b in range(count):
-            mat[a, b] = _channel_distance_sum(segments[a], segments[b])
+        for b in range(a + 1, count):
+            mat[a, b] = mat[b, a] = _channel_distance_sum(segments[a], segments[b])
     return mat
 
 

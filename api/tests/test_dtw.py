@@ -103,6 +103,7 @@ class TestDtwMatrix:
         expected = sum(exact_dtw(short[0][:, c], short[1][:, c]) for c in range(3))
         assert mat.shape == (4, 4)
         assert np.all(np.diag(mat) == 0)
+        assert np.array_equal(mat, mat.T)
         assert dtw_matrix(short)[0, 1] == pytest.approx(expected)
 
     def test_empty_input_gives_empty_matrix(self):
