@@ -30,11 +30,4 @@
     "not_found_handling": "single-page-application",
     "run_worker_first": true
   },
-  "vars": {
-    "S3_ACCESS_KEY_ID": "CHANGE_ME",
-    "S3_BUCKET": "yoyo-analysis",
-    "S3_ENDPOINT": "CHANGE_ME",
-    "S3_REGION": "CHANGE_ME",
-    "S3_SECRET_ACCESS_KEY": "CHANGE_ME",
-  }
 }
