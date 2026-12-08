@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { PageContainer } from '#/components/ui/PageContainer';
+import { downloadSamplesCsv } from '#/features/sensor-csv';
 
 import { ActionButtons } from './components/ActionButtons';
 import { AnalysisSection } from './components/AnalysisSection';
@@ -62,6 +63,10 @@ export function AnalysisHome() {
     }
   }
 
+  function handleSamplesCsvDownload() {
+    downloadSamplesCsv({ samples: getSamples(), baseName: 'sensing' });
+  }
+
   function handleSensingReset() {
     analysis.reset();
     historySave.reset();
@@ -81,6 +86,7 @@ export function AnalysisHome() {
     reset: resetSensor,
     restart,
     loadSamples,
+    getSamples,
     changeDebugMotion,
     triggerDebugImpact,
   } = useSensor({
@@ -124,9 +130,11 @@ export function AnalysisHome() {
       {errorMessage && <ErrorMessage message={errorMessage} />}
       <ActionButtons
         isStartInactive={userName.trim() === ''}
+        canDownloadSamples={sampleCount >= 2}
         status={status}
         onSensingStarted={handleSensingStart}
         onSensingReset={handleSensingReset}
+        onSamplesCsvDownloaded={handleSamplesCsvDownload}
         onCsvSelected={handleCsvSelected}
         onSensingStopped={stop}
         onSensingCancelled={cancel}

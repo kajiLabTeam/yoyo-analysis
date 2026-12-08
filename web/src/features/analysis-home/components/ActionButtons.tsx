@@ -6,9 +6,11 @@ import { SensingActions } from './SensingActions';
 
 interface ActionButtonsProps {
   isStartInactive: boolean;
+  canDownloadSamples: boolean;
   status: SensorStatus;
   onSensingStarted: () => void;
   onSensingReset: () => void;
+  onSamplesCsvDownloaded: () => void;
   onCsvSelected: (files: readonly File[]) => void;
   onSensingStopped: () => void;
   onSensingCancelled: () => void;
@@ -17,9 +19,11 @@ interface ActionButtonsProps {
 
 export function ActionButtons({
   isStartInactive,
+  canDownloadSamples,
   status,
   onSensingStarted,
   onSensingReset,
+  onSamplesCsvDownloaded,
   onCsvSelected,
   onSensingStopped,
   onSensingCancelled,
@@ -42,8 +46,10 @@ export function ActionButtons({
         <IdleActions
           isStartInactive={isStartInactive}
           hasSensed={status === 'stopped'}
+          canDownloadSamples={canDownloadSamples}
           onSensingStarted={onSensingStarted}
           onSensingReset={onSensingReset}
+          onSamplesCsvDownloaded={onSamplesCsvDownloaded}
           onCsvSelected={onCsvSelected}
         />
       );

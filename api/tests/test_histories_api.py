@@ -113,6 +113,19 @@ def test_detail_and_delete_return_404_for_unknown_id(client):
     assert client.delete("/api/histories/unknown").status_code == 404
 
 
+def test_samples_returns_saved_samples_in_order(client):
+    second = {**SAMPLE, "t": 10.0}
+    history_id = client.post(
+        "/api/histories", json={"result": result(), "samples": [SAMPLE, second], "user_name": "山田"}
+    ).json()["id"]
+
+    assert client.get(f"/api/histories/{history_id}/samples").json() == {"items": [SAMPLE, second]}
+
+
+def test_samples_returns_404_for_unknown_id(client):
+    assert client.get("/api/histories/unknown/samples").status_code == 404
+
+
 def test_delete_removes_row_and_all_objects(client, storage):
     history_id = create(client).json()["id"]
     client.post(f"/api/histories/{history_id}/videos", content=b"video", headers={"content-type": "video/mp4"})

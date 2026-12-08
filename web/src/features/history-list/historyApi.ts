@@ -2,6 +2,7 @@ import * as v from 'valibot';
 
 import { chartsSchema } from '#/features/analysis-charts';
 import type { AnalysisCharts } from '#/features/analysis-charts';
+import type { CsvSample } from '#/features/sensor-csv';
 
 import { historyPageSchema } from './historySchema';
 import type { HistoryItem, HistoryPage } from './types';
@@ -10,6 +11,16 @@ interface FetchHistoryPageParams {
   cursor: string | null;
   limit?: number;
 }
+
+const sampleSchema = v.object({
+  t: v.number(),
+  ax: v.number(),
+  ay: v.number(),
+  az: v.number(),
+  gx: v.number(),
+  gy: v.number(),
+  gz: v.number(),
+});
 
 const PAGE_SIZE = 20;
 // API が受け付ける 1 回あたりの最大件数
@@ -90,6 +101,17 @@ export async function fetchHistoryCharts(historyId: string): Promise<AnalysisCha
   const parsed = v.safeParse(v.object({ charts: chartsSchema }), await response.json());
   if (!parsed.success) throw new Error('チャートの形式が想定と異なります．');
   return parsed.output.charts;
+}
+
+/** 履歴 1 件の生サンプルを取得する．失敗時は利用者に見せられるメッセージの例外を投げる． */
+export async function fetchHistorySamples(historyId: string): Promise<readonly CsvSample[]> {
+  const response = await requestApi({
+    input: `/api/histories/${encodeURIComponent(historyId)}/samples`,
+    action: 'センシングデータの取得',
+  });
+  const parsed = v.safeParse(v.object({ items: v.array(sampleSchema) }), await response.json());
+  if (!parsed.success) throw new Error('センシングデータの形式が想定と異なります．');
+  return parsed.output.items;
 }
 
 /** 履歴を削除する．動画があれば一緒に削除される． */

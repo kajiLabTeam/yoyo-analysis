@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import { createSamplesCsv } from '#/features/sensor-csv';
+
 import { parseRecording, pickRecordingFiles, readRecordingFiles } from './recording';
 
 describe('parseRecording', () => {
@@ -84,5 +86,16 @@ describe('readRecordingFiles', () => {
         new File(['time,x,y,z\n'], 'gyro.csv'),
       ]),
     ).rejects.toThrow();
+  });
+});
+
+describe('parseRecording と createSamplesCsv の往復', () => {
+  it('保存した CSV を読み込むと元のサンプルに戻る', () => {
+    const samples = [
+      { t: 0, ax: 0.5, ay: -1.25, az: 3, gx: 4, gy: 5, gz: -6 },
+      { t: 10, ax: 7, ay: 8, az: 9, gx: 10, gy: 11, gz: 12 },
+    ];
+
+    expect(parseRecording(createSamplesCsv(samples))).toEqual(samples);
   });
 });

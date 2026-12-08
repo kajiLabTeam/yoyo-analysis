@@ -10,6 +10,7 @@ from features.histories.usecases.delete_video import delete_video
 from features.histories.usecases.get_history import get_history
 from features.histories.usecases.get_video import get_video
 from features.histories.usecases.list_histories import list_histories
+from features.histories.usecases.list_samples import list_samples
 from features.histories.usecases.list_user_names import list_user_names
 from lib.s3 import S3Client
 
@@ -44,6 +45,13 @@ async def get_history_detail(
     history_id: str, session: Session = Depends(get_session), storage: S3Client = Depends(get_storage)
 ) -> dict:
     return await get_history(history_id, session, storage)
+
+
+@router.get("/{history_id}/samples")
+async def get_history_samples(
+    history_id: str, session: Session = Depends(get_session), storage: S3Client = Depends(get_storage)
+) -> dict:
+    return await list_samples(history_id, session, storage)
 
 
 @router.delete("/{history_id}", status_code=204)

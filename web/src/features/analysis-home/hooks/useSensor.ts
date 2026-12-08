@@ -36,6 +36,7 @@ export interface UseSensorResult {
   reset: () => void;
   restart: () => Promise<void>;
   loadSamples: (samples: readonly SensorSample[]) => void;
+  getSamples: () => readonly SensorSample[];
   changeDebugMotion: (motion: DebugMotion) => void;
   triggerDebugImpact: () => void;
 }
@@ -178,6 +179,8 @@ export function useSensor({
     setStatus('stopped');
   }, []);
 
+  const getSamples = useCallback(() => [...samplesRef.current], []);
+
   const changeDebugMotion = useCallback((motion: DebugMotion) => {
     debugMotionRef.current = motion;
     setDebugMotion(motion);
@@ -217,6 +220,7 @@ export function useSensor({
     reset,
     restart,
     loadSamples,
+    getSamples,
     changeDebugMotion,
     triggerDebugImpact,
   };

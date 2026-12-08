@@ -1,10 +1,19 @@
 import { useState } from 'react';
 
+import { downloadSamplesCsv } from '#/features/sensor-csv';
+
 import type { VideoChange } from '../types';
-import { requestHistoryDelete, requestVideoDelete, requestVideoUpload } from '../historyApi';
+import {
+  fetchHistorySamples,
+  requestHistoryDelete,
+  requestVideoDelete,
+  requestVideoUpload,
+} from '../historyApi';
 
 interface UseHistoryItemActionsOptions {
   historyId: string;
+  /** ダウンロードする CSV のファイル名の先頭部分 */
+  csvBaseName: string;
   onHistoryDeleted: (historyId: string) => void;
   onVideoChanged: (change: VideoChange) => void;
 }
@@ -13,13 +22,15 @@ export interface UseHistoryItemActionsResult {
   isBusy: boolean;
   errorMessage: string | null;
   deleteHistory: () => Promise<void>;
+  downloadSamples: () => Promise<void>;
   uploadVideo: (file: File) => Promise<void>;
   deleteVideo: () => Promise<void>;
 }
 
-/** 1件の履歴に対する，削除と動画の追加・削除を行う．処理中の状態とエラーを持つ． */
+/** 1件の履歴に対する，削除・センシングデータの CSV 保存・動画の追加と削除を行う．処理中の状態とエラーを持つ． */
 export function useHistoryItemActions({
   historyId,
+  csvBaseName,
   onHistoryDeleted,
   onVideoChanged,
 }: UseHistoryItemActionsOptions): UseHistoryItemActionsResult {
@@ -45,6 +56,11 @@ export function useHistoryItemActions({
       run(async () => {
         await requestHistoryDelete(historyId);
         onHistoryDeleted(historyId);
+      }),
+    downloadSamples: () =>
+      run(async () => {
+        const samples = await fetchHistorySamples(historyId);
+        downloadSamplesCsv({ samples, baseName: csvBaseName });
       }),
     uploadVideo: (file) =>
       run(async () => {

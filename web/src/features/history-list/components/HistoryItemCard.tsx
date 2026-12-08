@@ -22,11 +22,13 @@ interface HistoryItemCardProps {
 export function HistoryItemCard({ item, onHistoryDeleted, onVideoChanged }: HistoryItemCardProps) {
   const [isOpen, setIsOpen] = useState(false);
   // 処理中の状態とエラーは履歴 1 件ごとに持つため，カード自身が hook を呼ぶ
-  const { isBusy, errorMessage, deleteHistory, uploadVideo, deleteVideo } = useHistoryItemActions({
-    historyId: item.id,
-    onHistoryDeleted,
-    onVideoChanged,
-  });
+  const { isBusy, errorMessage, deleteHistory, downloadSamples, uploadVideo, deleteVideo } =
+    useHistoryItemActions({
+      historyId: item.id,
+      csvBaseName: createHistoryName(item),
+      onHistoryDeleted,
+      onVideoChanged,
+    });
 
   const charts = useHistoryCharts(item.id);
 
@@ -84,6 +86,9 @@ export function HistoryItemCard({ item, onHistoryDeleted, onVideoChanged }: Hist
             onVideoDeleted={deleteVideo}
           />
           <div className={css({ marginTop: '16px' })}>
+            <Button disabled={isBusy} onClick={downloadSamples}>
+              センシングデータをCSVで保存
+            </Button>
             <Button variant='danger' disabled={isBusy} onClick={handleHistoryDelete}>
               この履歴を削除
             </Button>
